@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لياسمين 🖤</title>
+<style>
+
+  /* ===== RESET & BASE ===== */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;700&display=swap');
+
+  :root {
+    --crimson:    #8B0000;
+    --rose:       #C41E3A;
+    --gold:       #D4AF37;
+    --cream:      #F5F0E8;
+    --dark:       #0a0a0a;
+    --darker:     #050505;
+    --text-light: #e8ddd0;
+    --text-muted: #a89880;
+  }
+
+  body {
+    background: var(--darker);
+    color: var(--text-light);
+    font-family: 'Tajawal', 'Georgia', serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ===== PARTICLES CANVAS ===== */
+  #particles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== SCREENS ===== */
+  .screen {
+    display: none;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+  }
+  .screen.active { display: flex; }
+
+  /* ===== SCREEN 1 — COVER ===== */
+  #screen-cover {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    background: radial-gradient(ellipse at center,
+      rgba(139,0,0,0.15) 0%,
+      rgba(5,5,5,0) 70%);
+  }
+
+  .cover-cat {
+    font-size: 80px;
+    margin-bottom: 10px;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(196,30,58,0.6));
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0px) rotate(-2deg); }
+    50%      { transform: translateY(-15px) rotate(2deg); }
+  }
+
+  /* SVG قطة مرسومة */
+  .cat-svg {
+    margin-bottom: 30px;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 25px rgba(196,30,58,0.7));
+  }
+
+  .cover-title {
+    font-family: 'Playfair Display', 'Georgia', serif;
+    font-size: clamp(28px, 6vw, 52px);
+    font-style: italic;
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(212,175,55,0.5);
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+  }
+
+  .cover-sub {
+    font-size: clamp(13px, 3vw, 17px);
+    color: var(--text-muted);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 50px;
+  }
+
+  .btn-enter {
+    position: relative;
+    background: transparent;
+    border: 1.5px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Tajawal', serif;
+    font-size: 18px;
+    padding: 16px 50px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.4s ease;
+  }
+
+  .btn-enter::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(212,175,55,0.2), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .btn-enter:hover::before { left: 100%; }
+  .btn-enter:hover {
+    background: rgba(212,175,55,0.1);
+    box-shadow: 0 0 30px rgba(212,175,55,0.3), inset 0 0 30px rgba(212,175,55,0.05);
+    transform: scale(1.03);
+  }
+
+  /* ===== SCREEN 2 — QUOTES ===== */
+  #screen-quotes {
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px;
+    background: linear-gradient(180deg,
+      var(--darker) 0%,
+      rgba(20,0,0,0.8) 50%,
+      var(--darker) 100%);
+  }
+
+  .quotes-header {
+    text-align: center;
+    margin-bottom: 70px;
+  }
+
+  .quotes-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 5vw, 40px);
+    font-style: italic;
+    color: var(--rose);
+    text-shadow: 0 0 20px rgba(196,30,58,0.4);
+    margin-bottom: 15px;
+  }
+
+  .quotes-header .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 5px;
+    opacity: 0.6;
+  }
+
+  .divider-line {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .divider-line.right {
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+
+  /* بطاقة الاقتباس */
+  .quote-card {
+    width: 100%;
+    max-width: 700px;
+    margin-bottom: 50px;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    position: relative;
+  }
+
+  .quote-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .quote-card-inner {
+    background: linear-gradient(135deg,
+      rgba(20,5,5,0.95) 0%,
+      rgba(30,10,10,0.9) 100%);
+    border: 1px solid rgba(139,0,0,0.3);
+    border-left: 3px solid var(--crimson);
+    padding: 35px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quote-card-inner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at top left,
+      rgba(139,0,0,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .quote-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-style: italic;
+    color: rgba(212,175,55,0.06);
+    position: absolute;
+    top: -10px;
+    right: 20px;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .quote-label {
+    font-size: 10px;
+    letter-spacing: 6px;
+    color: var(--rose);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    opacity: 0.8;
+  }
+
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(16px, 3vw, 22px);
+    font-style: italic;
+    line-height: 1.9;
+    color: var(--cream);
+    position: relative;
+    z-index: 1;
+  }
+
+  .quote-text em {
+    color: var(--rose);
+    font-style: normal;
+  }
+
+  .quote-tag {
+    margin-top: 20px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    opacity: 0.6;
+  }
+
+  /* ===== زر الانتقال ===== */
+  .btn-next {
+    margin-top: 30px;
+    margin-bottom: 40px;
+    background: linear-gradient(135deg, var(--crimson), #4a0000);
+    border: none;
+    color: var(--cream);
+    font-family: 'Tajawal', serif;
+    font-size: 20px;
+    padding: 20px 60px;
+    cursor: pointer;
+    letter-spacing: 2px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 40px rgba(139,0,0,0.4);
+  }
+
+  .btn-next::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 0; height: 0;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    transform: translate(-50%,-50%);
+    transition: width 0.6s, height 0.6s, opacity 0.6s;
+    opacity: 0;
+  }
+
+  .btn-next:active::after {
+    width: 300px; height: 300px; opacity: 0;
+  }
+
+  .btn-next:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 50px rgba(139,0,0,0.6);
+  }
+
+  /* ===== SCREEN 3 — QUESTIONS ===== */
+  #screen-questions {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+    background: radial-gradient(ellipse at center,
+      rgba(80,0,0,0.2) 0%,
+      var(--darker) 70%);
+  }
+
+  /* YouTube hidden */
+  #yt-player {
+    position: fixed;
+    bottom: -9999px;
+    width: 1px; height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .question-container {
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+  }
+
+  .question-wrapper {
+    margin-bottom: 60px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .question-wrapper.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .question-emoji {
+    font-size: 40px;
+    margin-bottom: 15px;
+    display: block;
+    animation: pulse-emoji 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-emoji {
+    0%,100% { transform: scale(1); }
+    50%      { transform: scale(1.1); }
+  }
+
+  .question-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 6vw, 44px);
+    font-style: italic;
+    color: var(--cream);
+    margin-bottom: 40px;
+    text-shadow: 0 0 30px rgba(196,30,58,0.3);
+    line-height: 1.4;
+  }
+
+  /* أزرار الإجابة */
+  .answers {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .btn-yes, .btn-no {
+    font-family: 'Tajawal', serif;
+    font-size: 22px;
+    padding: 18px 55px;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 10;
+  }
+
+  .btn-yes {
+    background: linear-gradient(135deg, #006400, #004d00);
+    color: #90EE90;
+    box-shadow: 0 8px 30px rgba(0,100,0,0.4);
+  }
+
+  .btn-yes:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 40px rgba(0,150,0,0.5);
+  }
+
+  .btn-no {
+    background: linear-gradient(135deg, rgba(80,0,0,0.6), rgba(40,0,0,0.8));
+    color: rgba(255,100,100,0.7);
+    border: 1px solid rgba(139,0,0,0.3);
+    box-shadow: 0 8px 30px rgba(139,0,0,0.2);
+    transition: all 0.3s ease, top 0s, left 0s, transform 0.3s ease;
+  }
+
+  /* تأثير هروب لا */
+  .btn-no.escaping {
+    position: fixed;
+    transition: none !important;
+  }
+
+  /* ===== SCREEN 4 — FINAL ===== */
+  #screen-final {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    text-align: center;
+    padding: 40px 20px;
+    background: radial-gradient(ellipse at center,
+      rgba(100,0,0,0.25) 0%,
+      var(--darker) 70%);
+  }
+
+  .final-cat {
+    animation: float 2.5s ease-in-out infinite;
+    margin-bottom: 20px;
+  }
+
+  .final-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 7vw, 60px);
+    font-style: italic;
+    color: var(--gold);
+    text-shadow: 0 0 40px rgba(212,175,55,0.5);
+    margin-bottom: 20px;
+    animation: glow-text 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow-text {
+    from { text-shadow: 0 0 20px rgba(212,175,55,0.4); }
+    to   { text-shadow: 0 0 60px rgba(212,175,55,0.8), 0 0 100px rgba(196,30,58,0.3); }
+  }
+
+  .final-message {
+    font-size: clamp(15px, 3vw, 20px);
+    color: var(--text-muted);
+    line-height: 2;
+    max-width: 500px;
+    margin: 0 auto 40px;
+  }
+
+  .final-hearts {
+    font-size: 40px;
+    animation: hearts-beat 1s ease-in-out infinite;
+    display: block;
+    margin-bottom: 30px;
+  }
+
+  @keyframes hearts-beat {
+    0%,100% { transform: scale(1); }
+    50%      { transform: scale(1.2); }
+  }
+
+  /* ===== PARTICLES ===== */
+  .petal {
+    position: fixed;
+    pointer-events: none;
+    z-index: 0;
+    animation: fall linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes fall {
+    0%   { transform: translateY(-20px) rotate(0deg); opacity: 0.8; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--darker); }
+  ::-webkit-scrollbar-thumb { background: var(--crimson); border-radius: 2px; }
+
+  /* ===== CURSOR SPARKLE ===== */
+  .sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    font-size: 14px;
+    animation: sparkle-anim 0.8s ease forwards;
+  }
+
+  @keyframes sparkle-anim {
+    0%   { opacity: 1; transform: scale(1) translateY(0); }
+    100% { opacity: 0; transform: scale(0) translateY(-30px); }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 480px) {
+    .quote-card-inner { padding: 25px 22px; }
+    .btn-yes, .btn-no { padding: 15px 35px; font-size: 18px; }
+  }
+
+</style>
+</head>
+<body>
+
+
+<!-- YouTube Player -->
+<iframe id="videoPlayer"
+        src="https://www.youtube.com/embed/xiPMCu4THpw?enablejsapi=1&start=10"
+        style="position:fixed;bottom:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;"
+        frameborder="0"
+        allow="autoplay; encrypted-media">
+</iframe>
+
+<canvas id="particles"></canvas>
+
+<!-- ======================================================
+     SCREEN 1 — COVER
+====================================================== -->
+<div id="screen-cover" class="screen active">
+
+  <!-- قطة مرسومة بـ SVG -->
+  <svg class="cat-svg" width="160" height="160" viewBox="0 0 160 160">
+    <!-- جسم القطة -->
+    <ellipse cx="80" cy="110" rx="45" ry="38" fill="#1a0a0a" stroke="#8B0000" stroke-width="1.5"/>
+    <!-- رأس -->
+    <circle cx="80" cy="68" r="34" fill="#1a0a0a" stroke="#8B0000" stroke-width="1.5"/>
+    <!-- أذنان -->
+    <polygon points="52,45 44,18 68,38" fill="#1a0a0a" stroke="#8B0000" stroke-width="1.5"/>
+    <polygon points="108,45 116,18 92,38" fill="#1a0a0a" stroke="#8B0000" stroke-width="1.5"/>
+    <!-- داخل الأذن -->
+    <polygon points="54,42 48,25 65,38" fill="#5a0000" opacity="0.6"/>
+    <polygon points="106,42 112,25 95,38" fill="#5a0000" opacity="0.6"/>
+    <!-- عيون — dark romance أحمر غامق -->
+    <ellipse cx="67" cy="65" rx="9" ry="10" fill="#8B0000"/>
+    <ellipse cx="93" cy="65" rx="9" ry="10" fill="#8B0000"/>
+    <!-- بؤبؤ -->
+    <ellipse cx="67" cy="66" rx="4" ry="8" fill="#0a0000"/>
+    <ellipse cx="93" cy="66" rx="4" ry="8" fill="#0a0000"/>
+    <!-- بريق العيون -->
+    <circle cx="70" cy="62" r="2" fill="white" opacity="0.9"/>
+    <circle cx="96" cy="62" r="2" fill="white" opacity="0.9"/>
+    <!-- أنف -->
+    <polygon points="80,77 76,82 84,82" fill="#C41E3A" opacity="0.8"/>
+    <!-- فم -->
+    <path d="M76,82 Q80,87 84,82" stroke="#C41E3A" stroke-width="1.5" fill="none" opacity="0.7"/>
+    <!-- شوارب -->
+    <line x1="48" y1="75" x2="72" y2="79" stroke="#D4AF37" stroke-width="1" opacity="0.5"/>
+    <line x1="48" y1="82" x2="72" y2="82" stroke="#D4AF37" stroke-width="1" opacity="0.5"/>
+    <line x1="112" y1="75" x2="88" y2="79" stroke="#D4AF37" stroke-width="1" opacity="0.5"/>
+    <line x1="112" y1="82" x2="88" y2="82" stroke="#D4AF37" stroke-width="1" opacity="0.5"/>
+    <!-- ذيل -->
+    <path d="M125,120 Q150,90 140,140 Q130,145 125,130" fill="#1a0a0a" stroke="#8B0000" stroke-width="1.5"/>
+    <!-- قلادة -->
+    <ellipse cx="80" cy="100" rx="22" ry="5" fill="none" stroke="#D4AF37" stroke-width="1.5" opacity="0.7"/>
+    <circle cx="80" cy="105" r="3" fill="#D4AF37" opacity="0.8"/>
+    <!-- نجمة صغيرة -->
+    <text x="60" y="30" font-size="14" fill="#D4AF37" opacity="0.6">✦</text>
+    <text x="95" y="28" font-size="10" fill="#8B0000" opacity="0.5">✦</text>
+  </svg>
+
+  <h1 class="cover-title">لياسمين</h1>
+  <p class="cover-sub">✦ &nbsp; هدية خاصة &nbsp; ✦</p>
+
+  <button class="btn-enter" onclick="goToQuotes()">
+    افتحي هديتك
+  </button>
+
+</div>
+
+<!-- ======================================================
+     SCREEN 2 — QUOTES
+====================================================== -->
+<div id="screen-quotes" class="screen">
+
+  <div class="quotes-header">
+    <h2>لأجل عيونكِ</h2>
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span>DARK ROMANCE</span>
+      <div class="divider-line right"></div>
+    </div>
+  </div>
+
+  <!-- ===================== QUOTE 1 ===================== -->
+  <div class="quote-card" data-index="0">
+    <div class="quote-card-inner">
+      <span class="quote-number">I</span>
+      <div class="quote-label">⟡ عن عينيكِ</div>
+      <p class="quote-text">
+        عيناكِ ليستا مجرد لونٍ وضوء،<br>
+        هما <em>جريمةٌ مكتملة الأركان.</em><br>
+        نظرةٌ واحدة منكِ كافية لتجعل رجلاً<br>
+        يهجر عقله طوعاً، ويطلب المزيد.
+      </p>
+      <div class="quote-tag">— رواية Dark Promise</div>
+    </div>
+  </div>
+
+  <!-- ===================== QUOTE 2 ===================== -->
+  <div class="quote-card" data-index="1">
+    <div class="quote-card-inner">
+      <span class="quote-number">II</span>
+      <div class="quote-label">⟡ عن عينيكِ</div>
+      <p class="quote-text">
+        قال لها: «أخشى عينيكِ.<br>
+        ليس لأنهما قاسيتان —<br>
+        بل لأنهما <em>تريانني كاملاً</em><br>
+        في الوقت الذي أريد فيه أن أختبئ.»
+      </p>
+      <div class="quote-tag">— Sinners & Saints, Ch. 7</div>
+    </div>
+  </div>
+
+  <!-- ===================== QUOTE 3 ===================== -->
+  <div class="quote-card" data-index="2">
+    <div class="quote-card-inner">
+      <span class="quote-number">III</span>
+      <div class="quote-label">⟡ عن عينيكِ</div>
+      <p class="quote-text">
+        كانت عيناها <em>خطيئةً</em> لم يندم عليها أحد،<br>
+        عميقتان كالظلام الذي تشتهيه،<br>
+        ودافئتان كالنار التي تحرق ببطء،<br>
+        وأنت تبتسم طوال الوقت.
+      </p>
+      <div class="quote-tag">— Wattpad: Obsidian Hearts</div>
+    </div>
+  </div>
+
+  <!-- ===================== QUOTE 4 ===================== -->
+  <div class="quote-card" data-index="3">
+    <div class="quote-card-inner">
+      <span class="quote-number">IV</span>
+      <div class="quote-label">⟡ عن جسدكِ</div>
+      <p class="quote-text">
+        كانت تقف أمامه كأنها <em>قصيدةٌ كتبها الليل</em>،<br>
+        كل خطٍّ فيها مقصود،<br>
+        وكل منحنىً فيها جوابٌ لسؤالٍ<br>
+        لم يجرؤ على طرحه.
+      </p>
+      <div class="quote-tag">— The Devil's Muse, Wattpad</div>
+    </div>
+  </div>
+
+  <!-- ===================== QUOTE 5 ===================== -->
+  <div class="quote-card" data-index="4">
+    <div class="quote-card-inner">
+      <span class="quote-number">V</span>
+      <div class="quote-label">⟡ عن جسدكِ</div>
+      <p class="quote-text">
+        لم يكن يستطيع أن يحدد<br>
+        أيُّ جزءٍ منها <em>أجمل</em> —<br>
+        ربما لأن الجمال كله<br>
+        قرر أن يسكن فيها كاملاً<br>
+        ولم يترك شيئاً للباقين.
+      </p>
+      <div class="quote-tag">— Bound to You, Ch. 12</div>
+    </div>
+  </div>
+
+  <!-- ===================== QUOTE 6 ===================== -->
+  <div class="quote-card" data-index="5">
+    <div class="quote-card-inner">
+      <span class="quote-number">VI</span>
+      <div class="quote-label">⟡ عن جسدكِ</div>
+      <p class="quote-text">
+        جسدها كان <em>سلاحاً لا تعرفه،</em><br>
+        ووطناً لم يجده في أي مكان آخر.<br>
+        في نفس اللحظة.<br>
+        وهذا هو ما جعله يبقى.
+      </p>
+      <div class="quote-tag">— Wattpad: Savage Kings #3</div>
+    </div>
+  </div>
+
+  <!-- ===================== QUOTE 7 ===================== -->
+  <div class="quote-card" data-index="6">
+    <div class="quote-card-inner">
+      <span class="quote-number">VII</span>
+      <div class="quote-label">⟡ كاملةً</div>
+      <p class="quote-text">
+        كان يعرف أنه يجب أن يبتعد.<br>
+        لكن عيناها كانتا تقولان «تعال»،<br>
+        وجسدها كان يقول «هنا بيتك» —<br>
+        فأيُّ عاقلٍ <em>يهرب من بيته؟</em>
+      </p>
+      <div class="quote-tag">— Ruthless Love, Wattpad</div>
+    </div>
+  </div>
+
+  <!-- ===================== QUOTE 8 ===================== -->
+  <div class="quote-card" data-index="7">
+    <div class="quote-card-inner">
+      <span class="quote-number">VIII</span>
+      <div class="quote-label">⟡ كاملةً</div>
+      <p class="quote-text">
+        لو كان الجمالُ ذنباً<br>
+        لكانت هي <em>المجرمةَ الأكثر خطورة</em> —<br>
+        والمحكمةُ كلها<br>
+        تطلب إدانةَ نفسها.
+      </p>
+      <div class="quote-tag">— Sinful Perfection, Ch. 19</div>
+    </div>
+  </div>
+
+  <button class="btn-next" onclick="goToQuestions()">
+    🖤 &nbsp; هل أنتِ مستعدة؟
+  </button>
+
+</div>
+
+<!-- ======================================================
+     SCREEN 3 — QUESTIONS
+====================================================== -->
+<div id="screen-questions" class="screen">
+
+  <!-- YouTube iframe مخفي -->
+  <div id="yt-player"></div>
+
+  <div class="question-container">
+
+    <!-- سؤال 1 -->
+    <div class="question-wrapper" id="q1-wrapper">
+      <span class="question-emoji">🖤</span>
+      <p class="question-text">تحبيني؟</p>
+      <div class="answers" id="q1-answers">
+        <button class="btn-yes" onclick="answerQ1Yes()">نعم 💋</button>
+        <button class="btn-no" id="q1-no" onmouseenter="runNo('q1-no')" ontouchstart="runNo('q1-no')">لا</button>
+      </div>
+    </div>
+
+    <!-- سؤال 2 — مخفي في البداية -->
+    <div class="question-wrapper" id="q2-wrapper" style="display:none; margin-top:20px;">
+      <span class="question-emoji">🔥</span>
+      <p class="question-text">نعملو واحد؟</p>
+      <div class="answers" id="q2-answers">
+        <button class="btn-yes" onclick="answerQ2Yes()">نعم 😈</button>
+        <button class="btn-no" id="q2-no" onmouseenter="runNo('q2-no')" ontouchstart="runNo('q2-no')">لا</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ======================================================
+     SCREEN 4 — FINAL
+====================================================== -->
+<div id="screen-final" class="screen">
+
+  <svg class="final-cat" width="130" height="130" viewBox="0 0 160 160">
+    <ellipse cx="80" cy="110" rx="45" ry="38" fill="#1a0a0a" stroke="#D4AF37" stroke-width="1.5"/>
+    <circle cx="80" cy="68" r="34" fill="#1a0a0a" stroke="#D4AF37" stroke-width="1.5"/>
+    <polygon points="52,45 44,18 68,38" fill="#1a0a0a" stroke="#D4AF37" stroke-width="1.5"/>
+    <polygon points="108,45 116,18 92,38" fill="#1a0a0a" stroke="#D4AF37" stroke-width="1.5"/>
+    <polygon points="54,42 48,25 65,38" fill="#3a2a00" opacity="0.6"/>
+    <polygon points="106,42 112,25 95,38" fill="#3a2a00" opacity="0.6"/>
+    <ellipse cx="67" cy="65" rx="9" ry="10" fill="#D4AF37"/>
+    <ellipse cx="93" cy="65" rx="9" ry="10" fill="#D4AF37"/>
+    <ellipse cx="67" cy="66" rx="4" ry="8" fill="#0a0000"/>
+    <ellipse cx="93" cy="66" rx="4" ry="8" fill="#0a0000"/>
+    <circle cx="70" cy="62" r="2" fill="white" opacity="0.9"/>
+    <circle cx="96" cy="62" r="2" fill="white" opacity="0.9"/>
+    <polygon points="80,77 76,82 84,82" fill="#D4AF37" opacity="0.8"/>
+    <path d="M76,82 Q80,88 84,82" stroke="#D4AF37" stroke-width="1.5" fill="none"/>
+    <line x1="48" y1="75" x2="72" y2="79" stroke="#D4AF37" stroke-width="1" opacity="0.6"/>
+    <line x1="48" y1="82" x2="72" y2="82" stroke="#D4AF37" stroke-width="1" opacity="0.6"/>
+    <line x1="112" y1="75" x2="88" y2="79" stroke="#D4AF37" stroke-width="1" opacity="0.6"/>
+    <line x1="112" y1="82" x2="88" y2="82" stroke="#D4AF37" stroke-width="1" opacity="0.6"/>
+    <path d="M125,120 Q150,90 140,140 Q130,145 125,130" fill="#1a0a0a" stroke="#D4AF37" stroke-width="1.5"/>
+    <ellipse cx="80" cy="100" rx="22" ry="5" fill="none" stroke="#D4AF37" stroke-width="2" opacity="0.9"/>
+    <circle cx="80" cy="105" r="3" fill="#D4AF37"/>
+    <text x="55" y="30" font-size="18" fill="#D4AF37">✦</text>
+    <text x="95" y="28" font-size="12" fill="#C41E3A">♥</text>
+  </svg>
+
+  <h2 class="final-title">عرفتُ إنها ستقول نعم 🖤</h2>
+  <span class="final-hearts">🖤🌹🖤</span>
+  <p class="final-message">
+    ياسمين،<br>
+    أنتِ أجمل من كل روايات الـ dark romance<br>
+    مجتمعةً في صفحة واحدة.<br><br>
+    هذه ليست مجرد هدية —<br>
+    هذه <strong style="color:var(--gold)">حقيقة</strong>.
+  </p>
+
+</div>
+
+<!-- ======================================================
+     JAVASCRIPT
+====================================================== -->
+<script>
+
+/* ---- PARTICLES CANVAS ---- */
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x     = Math.random() * canvas.width;
+    this.y     = Math.random() * canvas.height;
+    this.size  = Math.random() * 2 + 0.5;
+    this.speedY = Math.random() * 0.4 + 0.1;
+    this.speedX = (Math.random() - 0.5) * 0.3;
+    this.opacity = Math.random() * 0.5 + 0.1;
+    this.color = Math.random() > 0.5 ? '#8B0000' : '#D4AF37';
+  }
+  update() {
+    this.y += this.speedY;
+    this.x += this.speedX;
+    if (this.y > canvas.height + 10) this.reset();
+  }
+  draw() {
+    ctx.save();
+    ctx.globalAlpha = this.opacity;
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+function animParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animParticles);
+}
+animParticles();
+
+/* ---- CURSOR SPARKLES ---- */
+document.addEventListener('mousemove', (e) => {
+  if (Math.random() > 0.85) {
+    const icons = ['✦', '🖤', '✧', '♥', '⋆'];
+    const el = document.createElement('div');
+    el.className = 'sparkle';
+    el.textContent = icons[Math.floor(Math.random() * icons.length)];
+    el.style.left = e.clientX + 'px';
+    el.style.top  = e.clientY + 'px';
+    el.style.color = Math.random() > 0.5 ? '#D4AF37' : '#C41E3A';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 800);
+  }
+});
+
+/* ---- INTERSECTION OBSERVER for quote cards ---- */
+function initObserver() {
+  const cards = document.querySelectorAll('.quote-card');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'),
+          e.target.dataset.index * 120);
+      }
+    });
+  }, { threshold: 0.15 });
+  cards.forEach(c => obs.observe(c));
+}
+
+/* ---- SCREEN TRANSITIONS ---- */
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => {
+    s.classList.remove('active');
+  });
+  const target = document.getElementById(id);
+  target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goToQuotes() {
+  showScreen('screen-quotes');
+  setTimeout(initObserver, 300);
+}
+
+/* ---- GO TO QUESTIONS + MUSIC ---- */
+function goToQuestions() {
+  showScreen('screen-questions');
+  startMusic();
+  setTimeout(() => {
+    document.getElementById('q1-wrapper').classList.add('show');
+  }, 400);
+}
+
+function startMusic() {
+  const video = document.getElementById('videoPlayer');
+  if (!video) return;
+
+  // تشغيل من ثانية 10
+  const base = 'https://www.youtube.com/embed/xiPMCu4THpw';
+  video.src   = base + '?enablejsapi=1&start=10&autoplay=1&mute=0';
+
+  // زر احتياطي إذا بلوك المتصفح autoplay
+  setTimeout(() => {
+    const btn = document.getElementById('music-btn');
+    if (btn) return;
+    const b = document.createElement('button');
+    b.id = 'music-btn';
+    b.textContent = '🎵 شغّلي الموسيقى';
+    b.style.cssText = [
+      'position:fixed', 'bottom:25px', 'left:50%',
+      'transform:translateX(-50%)',
+      'background:linear-gradient(135deg,#8B0000,#4a0000)',
+      'color:#D4AF37', 'border:1.5px solid #D4AF37',
+      'font-family:Tajawal,serif', 'font-size:16px',
+      'padding:13px 35px', 'cursor:pointer',
+      'z-index:99999', 'letter-spacing:2px',
+      'border-radius:2px',
+      'box-shadow:0 0 20px rgba(139,0,0,0.5)'
+    ].join(';');
+    document.body.appendChild(b);
+    b.onclick = () => {
+      video.src = base + '?enablejsapi=1&start=10&autoplay=1&mute=0';
+      b.style.transition = 'opacity 0.4s';
+      b.style.opacity = '0';
+      setTimeout(() => b.remove(), 400);
+    };
+  }, 1500);
+}
+
+/* ---- NO BUTTON ESCAPE ---- */
+const escapedButtons = {};
+
+function runNo(btnId) {
+  if (escapedButtons[btnId]) return; // منع التكرار السريع
+
+  const btn = document.getElementById(btnId);
+  if (!btn) return;
+
+  escapedButtons[btnId] = true;
+
+  const margin = 20;
+  const bw = btn.offsetWidth;
+  const bh = btn.offsetHeight;
+
+  const maxX = window.innerWidth  - bw - margin;
+  const maxY = window.innerHeight - bh - margin;
+
+  const newX = Math.floor(Math.random() * maxX) + margin;
+  const newY = Math.floor(Math.random() * maxY) + margin;
+
+  btn.classList.add('escaping');
+  btn.style.left = newX + 'px';
+  btn.style.top  = newY + 'px';
+
+  // تكبير زر "نعم"
+  const yesBtn = btn.closest('.answers').querySelector('.btn-yes');
+  if (yesBtn) {
+    yesBtn.style.transition = 'transform 0.4s ease, font-size 0.4s ease';
+    const currentScale = parseFloat(yesBtn.dataset.scale || 1);
+    const newScale = Math.min(currentScale + 0.25, 2.2);
+    yesBtn.dataset.scale = newScale;
+    yesBtn.style.transform = `scale(${newScale})`;
+  }
+
+  setTimeout(() => { escapedButtons[btnId] = false; }, 500);
+}
+
+/* ---- ANSWERS ---- */
+function answerQ1Yes() {
+  // إخفاء سؤال 1 بلطف وإظهار سؤال 2
+  const q1 = document.getElementById('q1-wrapper');
+  q1.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  q1.style.opacity = '0';
+  q1.style.transform = 'translateY(-20px)';
+
+  setTimeout(() => {
+    q1.style.display = 'none';
+    const q2 = document.getElementById('q2-wrapper');
+    q2.style.display = 'block';
+    setTimeout(() => q2.classList.add('show'), 50);
+
+    // إزالة أي زر "لا" هارب من السؤال الأول
+    const oldNo = document.getElementById('q1-no');
+    if (oldNo) oldNo.remove();
+  }, 500);
+}
+
+function answerQ2Yes() {
+  // انتقل للشاشة النهائية
+  showScreen('screen-final');
+  launchHearts();
+}
+
+/* ---- HEARTS CELEBRATION ---- */
+function launchHearts() {
+  const emojis = ['🖤', '🌹', '✨', '💋', '🔥'];
+  for (let i = 0; i < 30; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.style.cssText = `
+        position:fixed;
+        left:${Math.random()*100}vw;
+        top:-30px;
+        font-size:${Math.random()*20+15}px;
+        z-index:9999;
+        pointer-events:none;
+        animation: fall ${Math.random()*3+2}s linear forwards;
+      `;
+      el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 5000);
+    }, i * 150);
+  }
+}
+
+</script>
+</body>
+</html>
